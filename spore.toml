@@ -30,6 +30,10 @@ man = "docs/man.md"
 
 [catalog]
 categories = ["developer-tools"]
+screenshots = [
+  { cid = "ipfs://bafkreialchdymg3pjitrc4w654qdq5u5qk75v7hho2qj2n2wrwthamg2fm", caption = "Live LoC by language over the fpl VFS desktop, 2026-12-22 audit" },
+  { cid = "ipfs://bafkreibfwujcy7hg5alwuavpzci6wp7scd5bfh2xbqib3erwlkj7ffx3f4", caption = "Growth and consolidation rates by root, prom series named" },
+]
 keywords = ["ci", "licence", "audit", "fleet", "repositories", "bitrot", "loc", "growth", "consolidation", "vfs", "gitmycd", "trigrep"]
 
 [engine]
@@ -70,3 +74,4 @@ host = ["process", "secrets", "environment", "raw-filesystem"]
 badge = "Ar"
 color = "#a3be8c"
 mark = "assets/icon.svg"
+icon = "ipfs://bafkreicpgiglcvaxw6yhfiqalnpgr6kpqnz3kveqppyf4f45kcfgnmx5tu"
