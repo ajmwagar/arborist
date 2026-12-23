@@ -199,3 +199,25 @@ the next person cannot audit.
 
 `docs/arborist.md`, `collector/fleet.graphql`, `mush doctor` (which checks the
 shell, not the fleet).
+
+# LIVE LOC, GROWTH, CONSOLIDATION (0.4.0)
+
+Everything is in VFS. gitmycd materializes commits into VFS namespaces
+(`mount`, `mount-local`), captures dirty overlays (`overlay-watch`), and
+ships a trigram index in each manifest (`find`: corpus-level, keyed by
+content id via fungos-content, deduplicated, cannot go stale). LoC is a
+live query over the mounted VFS tree, realtime by construction: an edit
+in the mount is in the next count. No batch crawler, no external scanning.
+
+`tools/arborist-loc.py [--prom] <vfs-root>...` counts lines/files/test-lines
+by language; git roots also emit 7d/30d added/deleted/net and consolidation
+ratio (deleted/added). Generated/vendor/target/node_modules are excluded.
+Soil is counted by extension (labelled fallback). With `--prom` it emits
+Prometheus exposition: `arborist_loc_lines{desktop,language}`,
+`arborist_loc_total_lines{desktop}`, `arborist_growth_added{desktop,window}`,
+`arborist_growth_deleted{desktop,window}`,
+`arborist_consolidation_ratio{desktop,window}`, and
+`arborist_loc_generated_timestamp_seconds` for staleness alerting. The
+realtime producer runs it on overlay-watch/commit events (debounced) and
+writes the textfile prom scrapes; `ui/status.lua` is the same-widget-plus-
+filter Mu surface over the JSON snapshot.

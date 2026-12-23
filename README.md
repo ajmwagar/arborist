@@ -250,3 +250,11 @@ MIT.
 ---
 
 For granddad.
+
+## Live LoC, growth, consolidation (0.4.0)
+
+`tools/arborist-loc.py [--prom] <vfs-root>...` counts live lines by language
+over VFS/gitmycd mounts (Trigrep-indexed, realtime by construction), with
+7d/30d growth and consolidation ratio (deleted/added) for git roots, and
+Prometheus exposition (`arborist_loc_lines`, `arborist_consolidation_ratio`)
+for the Mycelium dashboard. See `docs/man.md`.
